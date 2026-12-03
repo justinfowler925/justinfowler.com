@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash, generateKeyPairSync, sign } from "node:crypto";
 import { test } from "node:test";
 import { PDFDocument } from "pdf-lib";
 import { createApi, memoryStore, signedDate } from "../lib/signet.js";
@@ -95,13 +96,12 @@ test("queue does not send mail, and a signer cannot sign early", async () => {
   assert.equal(queued.json.status, "queued");
   assert.equal(fetches, 0);
   const token = queued.json.recipients.find((person) => !person.owner).token;
-  const locked = await call("POST", "complete", { consent: true, signaturePng: PNG, text: {} }, { query: { token }, intent: false });
-  assert.equal(locked.status, 401);
-  assert.equal((await call("POST", "login", { email: "tenant@example.com" }, { intent: false })).status, 200);
+  assert.equal((await call("POST", "login", { email: "tenant@example.com" }, { intent: false })).status, 401);
   const early = await call("POST", "complete", { consent: true, signaturePng: PNG, text: {} }, { query: { token }, intent: false });
   assert.equal(early.status, 423);
   const held = await call("GET", "open", null, { query: { token }, intent: false });
   assert.equal(held.json.held, true);
+  await call("POST", "logout", {}, { intent: false });
   const denied = await call("POST", "create", { title: "Nope", pdfBase64: await pdf(), recipients: [{ name: "Ada Signer", email: "tenant@example.com" }] });
   assert.equal(denied.status, 401);
 });
@@ -193,7 +193,6 @@ test("send hands the invite to Gmail and does not call a mail api", async () => 
   const list = await call("GET", "get", null, { query: { id } });
   assert.equal(list.json.status, "sent");
   const token = list.json.recipients[0].token;
-  await call("POST", "login", { email: "tenant@example.com" }, { intent: false });
   const finished = await call("POST", "complete", {
     consent: true,
     signaturePng: PNG,
@@ -213,4 +212,48 @@ test("send hands the invite to Gmail and does not call a mail api", async () => 
   }, { query: { id } });
   assert.equal(lockedDesk.status, 409);
   delete process.env.RESEND_API_KEY;
+});
+
+test("the customer email does not open the desk, and an owner signature does", async () => {
+  const { publicKey, privateKey } = generateKeyPairSync("ed25519");
+  const api = createApi(memoryStore(), { ownerPublicKey: publicKey.export({ type: "spki", format: "pem" }) });
+  const body = JSON.stringify({
+    title: "Sample lane",
+    pdfBase64: await pdf(),
+    recipients: [{ name: "Ada Signer", email: "tenant@example.com", role: "Tenant" }],
+  });
+  const time = String(Date.now());
+  const path = "/api/signet?action=create";
+  const hash = createHash("sha256").update(body).digest("base64url");
+  const sig = sign(null, Buffer.from(`${time}\nPOST\n${path}\n${hash}`), privateKey).toString("base64url");
+  const res = {
+    statusCode: 0,
+    headers: {},
+    body: Buffer.alloc(0),
+    setHeader(name, value) { this.headers[name.toLowerCase()] = value; },
+    end(payload) { this.body = Buffer.from(payload || ""); },
+  };
+  await api.handle({
+    method: "POST",
+    url: path,
+    headers: { "x-signet": "1", "x-signet-time": time, "x-signet-sig": sig },
+    rawBody: body,
+    body: JSON.parse(body),
+  }, res);
+  assert.equal(res.statusCode, 200, res.body.toString("utf8"));
+  const denied = {
+    statusCode: 0,
+    headers: {},
+    body: Buffer.alloc(0),
+    setHeader() {},
+    end(payload) { this.body = Buffer.from(payload || ""); },
+  };
+  await api.handle({
+    method: "POST",
+    url: "/api/signet?action=login",
+    headers: { "x-signet-time": time },
+    rawBody: JSON.stringify({ email: "tenant@example.com" }),
+    body: { email: "tenant@example.com" },
+  }, denied);
+  assert.equal(denied.statusCode, 401);
 });

@@ -360,13 +360,7 @@
     }
 
     async function signer() {
-      let opened;
-      try {
-        opened = await api("open", { query: { token } });
-      } catch (error) {
-        unlockForm(() => signer(), error.message === "Type the email the invite was sent to." ? "" : error.message);
-        return;
-      }
+      const opened = await api("open", { query: { token } });
       if (opened.held) {
         shell(opened.title, `<p class="lede">${escape(opened.message)}</p><div id="pages" class="stage"></div>`);
         lockButton();
@@ -407,7 +401,7 @@
     }
 
     if (token) signer().catch((error) => { app.textContent = error.message; });
-    else desk().catch((error) => { app.textContent = error.message; });
+    else shell("Sign", `<p class="lede">A signing link opens the document on this page. Packets are managed in Alicia.</p>`);
   </script>
 </body>
 </html>

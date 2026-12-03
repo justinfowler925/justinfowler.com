@@ -1,6 +1,6 @@
 # justinfowler.com
 
-`/sign/` is the contract desk on this site. Packets stay in the connected private Blob store. The unlock is the email the invite was sent to. Send opens the invite in Gmail so it goes out from the account you already use. Queue does not send.
+`/sign/?s=` is the signing page. Packets are managed in Alicia, which signs requests with the contract-desk key. The signed copy is mailed from `Justin Fowler <justin@justinfowler.com>` when `SIGNET_SMTP_HOST`, `SIGNET_SMTP_USER`, and `SIGNET_SMTP_PASS` are set. Queue does not send the invite.
 
 Public landing page for Justin Fowler. Static pages with a small Vercel Functions backend for private Hollywood feedback.
 
