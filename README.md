@@ -1,6 +1,6 @@
 # justinfowler.com
 
-`/sign/` is the contract desk on this site. Packets stay in the connected private Blob store. The unlock is the email the invite was sent to. Mail sends from `Justin Fowler <contracts@justinfowler.com>` only when `RESEND_API_KEY` is set. Queue does not send.
+`/sign/` is the contract desk on this site. Packets stay in the connected private Blob store. The unlock is the email the invite was sent to. Send opens the invite in Gmail so it goes out from the account you already use. Queue does not send.
 
 Public landing page for Justin Fowler. Static pages with a small Vercel Functions backend for private Hollywood feedback.
 

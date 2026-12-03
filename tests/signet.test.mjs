@@ -147,7 +147,7 @@ test("owner sign stamps today and ignores a typed date", async () => {
   assert.equal(signed.json.status, "queued");
 });
 
-test("send stays queued until mail is connected, then marks the packet sent", async () => {
+test("send hands the invite to Gmail and does not call a mail api", async () => {
   let fetches = 0;
   const { call } = harness(async () => {
     fetches += 1;
@@ -169,15 +169,12 @@ test("send stays queued until mail is connected, then marks the packet sent", as
     ],
   }, { query: { id } });
   await call("POST", "queue", { subject: "Please sign", body: "Sign\n\n{{link}}\n" }, { query: { id } });
-  const blocked = await call("POST", "send", {}, { query: { id } });
-  assert.equal(fetches, 0);
-  assert.equal(blocked.status, 409);
-  assert.equal((await call("GET", "get", null, { query: { id } })).json.status, "queued");
-  process.env.RESEND_API_KEY = "test-key";
   const sent = await call("POST", "send", {}, { query: { id } });
-  assert.equal(fetches, 1);
+  assert.equal(fetches, 0);
   assert.equal(sent.status, 200);
-  delete process.env.RESEND_API_KEY;
+  assert.equal(sent.json.status, "sent");
+  assert.match(sent.json.delivery[0].gmail, /^https:\/\/mail\.google\.com\/mail\/\?/);
+  assert.match(sent.json.delivery[0].text, /\/sign\/\?s=/);
   const list = await call("GET", "get", null, { query: { id } });
   assert.equal(list.json.status, "sent");
   const token = list.json.recipients[0].token;

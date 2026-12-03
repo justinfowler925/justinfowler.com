@@ -310,13 +310,22 @@
       document.querySelector("#send").onclick = async (event) => {
         if (event.target.dataset.armed !== "1") {
           event.target.dataset.armed = "1";
-          event.target.textContent = "Send now";
+          event.target.textContent = "Open in Gmail";
           return;
         }
+        const popup = window.open("", "_blank");
         try {
-          await api("send", { method: "POST", query: { id }, body: {} });
-          document.querySelector("#note").textContent = "Sent.";
-        } catch (error) { document.querySelector("#err").textContent = error.message; }
+          const sent = await api("send", { method: "POST", query: { id }, body: {} });
+          const gmail = sent.delivery?.[0]?.gmail;
+          if (gmail && popup) popup.location.href = gmail;
+          else if (gmail) location.href = gmail;
+          else popup?.close();
+          document.querySelector("#note").textContent = "Gmail has the invite. Send it there. Nothing to pay.";
+          document.querySelector("#err").textContent = "";
+        } catch (error) {
+          popup?.close();
+          document.querySelector("#err").textContent = error.message;
+        }
       };
       const owner = packet.recipients.find((person) => person.owner && person.status !== "signed");
       if (deskMode && owner && ["draft", "queued", "sent"].includes(packet.status)) {
