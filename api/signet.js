@@ -5,7 +5,7 @@ const store = process.env.BLOB_READ_WRITE_TOKEN
   ? blobStore()
   : fileStore(process.env.SIGNET_DIR || "/tmp/signet-data");
 
-const api = createApi(store);
+const api = createApi(store, { allowFirst: true });
 
 export default async function handler(req, res) {
   res.setHeader("X-Content-Type-Options", "nosniff");

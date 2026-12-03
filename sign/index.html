@@ -80,6 +80,13 @@
       app.innerHTML = `<header><div><div class="mark">JUSTIN FOWLER · SIGN</div><h1>${escape(title)}</h1></div><div class="row" id="nav"></div></header>${body}`;
     }
 
+    function lockButton() {
+      const nav = document.querySelector("#nav");
+      if (!nav) return;
+      nav.innerHTML = `<button class="btn quiet" id="out" type="button">Lock</button>`;
+      document.querySelector("#out").onclick = async () => { await api("logout", { method: "POST" }); location.href = "/sign/"; };
+    }
+
     async function renderPdf(url, host, fields, mode, state) {
       host.innerHTML = "Opening the PDF in the browser.";
       const response = await fetch(url, { credentials: "include" });
@@ -182,24 +189,43 @@
       return canvas.toDataURL("image/png");
     }
 
+    let deskMode = false;
+
+    function unlockForm(retry, message = "") {
+      shell("Sign", `<form class="card" id="login" style="max-width:420px;display:grid;gap:12px"><p class="lede">Type the email the invite was sent to.</p><label>Email<input name="email" type="email" autocomplete="email" required></label><button class="btn" type="submit">Unlock</button><p class="error" id="err">${escape(message)}</p></form>`);
+      document.querySelector("#login").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        try {
+          await api("login", { method: "POST", body: { email: new FormData(event.target).get("email") } });
+          retry();
+        } catch (error) { document.querySelector("#err").textContent = error.message; }
+      });
+    }
+
     async function desk() {
       let session;
       try { session = await api("session"); } catch (error) { session = { ok: false, error: error.message }; }
       if (!session.ok) {
-        shell("Sign", `<form class="card" id="login" style="max-width:420px;display:grid;gap:12px"><p class="lede">Contracts you send from this site. The other person types their name in the browser.</p><label>Desk password<input name="password" type="password" autocomplete="current-password" required></label><button class="btn" type="submit">Unlock</button><p class="error" id="err"></p></form>`);
-        document.querySelector("#login").addEventListener("submit", async (event) => {
-          event.preventDefault();
-          try {
-            await api("login", { method: "POST", body: { password: new FormData(event.target).get("password") } });
-            desk();
-          } catch (error) { document.querySelector("#err").textContent = error.message; }
-        });
+        unlockForm(() => desk());
         return;
       }
+      deskMode = Boolean(session.desk);
       if (packetId) return editor(packetId);
-      shell("Sign", `<div class="row" style="margin-bottom:18px"><a class="btn" href="/sign/?new=1">New packet</a></div><div class="list" id="list"></div>`);
-      document.querySelector("#nav").innerHTML = `<button class="btn quiet" id="out" type="button">Lock</button>`;
-      document.querySelector("#out").onclick = async () => { await api("logout", { method: "POST" }); location.href = "/sign/"; };
+      if (!deskMode) {
+        const data = await api("list");
+        if (data.envelopes.length === 1) {
+          const item = data.envelopes[0];
+          const person = item.recipients.find((entry) => entry.token);
+          if ((item.status === "sent" || item.status === "completed") && person?.token) {
+            location.href = `/sign/?s=${encodeURIComponent(person.token)}`;
+            return;
+          }
+          location.href = `/sign/?id=${encodeURIComponent(item.id)}`;
+          return;
+        }
+      }
+      shell("Sign", `<div class="row" style="margin-bottom:18px">${deskMode ? `<a class="btn" href="/sign/?new=1">New packet</a>` : ""}</div><div class="list" id="list"></div>`);
+      lockButton();
       if (params.get("new")) return composer();
       const data = await api("list");
       const list = document.querySelector("#list");
@@ -212,6 +238,7 @@
 
     async function composer() {
       shell("New packet", `<form class="card" id="make" style="display:grid;gap:12px;max-width:640px"><label>Title<input name="title" required></label><label>PDF<input name="pdf" type="file" accept="application/pdf" required></label><label>Signer name<input name="name" required></label><label>Signer email<input name="email" type="email" required></label><label>Signer role<input name="role" value="Signer"></label><label style="text-transform:none;letter-spacing:0;font-family:Geist,sans-serif"><span style="display:flex;gap:8px;align-items:center"><input name="also" type="checkbox" checked> I sign too, as Landlord</span></label><button class="btn" type="submit">Create packet</button><p class="error" id="err"></p></form>`);
+      lockButton();
       document.querySelector("#make").addEventListener("submit", async (event) => {
         event.preventDefault();
         const form = new FormData(event.target);
@@ -233,6 +260,7 @@
     async function editor(id) {
       const packet = await api("get", { query: { id } });
       shell(packet.title, `<p class="lede">${escape(packet.status)}. People sign in the browser by typing their name. Dates stamp themselves. Queued mail does not send.</p><div class="grid"><div class="stage" id="pages"></div><aside class="panel" id="side"></aside></div>`);
+      lockButton();
       const state = {
         datePreview: packet.datePreview,
         texts: {},
@@ -279,7 +307,7 @@
         } catch (error) { document.querySelector("#err").textContent = error.message; }
       };
       const owner = packet.recipients.find((person) => person.owner && person.status !== "signed");
-      if (owner && ["draft", "queued", "sent"].includes(packet.status)) {
+      if (deskMode && owner && ["draft", "queued", "sent"].includes(packet.status)) {
         const sign = document.createElement("button");
         sign.className = "btn quiet";
         sign.type = "button";
@@ -302,12 +330,27 @@
     }
 
     async function signer() {
-      const opened = await api("open", { query: { token } });
+      let opened;
+      try {
+        opened = await api("open", { query: { token } });
+      } catch (error) {
+        unlockForm(() => signer(), error.message === "Type the email the invite was sent to." ? "" : error.message);
+        return;
+      }
       if (opened.held) {
-        shell(opened.title, `<p class="lede">${escape(opened.message)}</p>`);
+        shell(opened.title, `<p class="lede">${escape(opened.message)}</p><div id="pages" class="stage"></div>`);
+        lockButton();
+        if (opened.status === "queued") {
+          try {
+            await renderPdf(`/api/signet?action=sign-pdf&token=${encodeURIComponent(token)}`, document.querySelector("#pages"), [], "view", { datePreview: "", texts: {}, name: "" });
+          } catch (error) {
+            document.querySelector("#pages").textContent = error.message;
+          }
+        }
         return;
       }
       shell(opened.title, `<p class="lede">Type your name. The date is already today. This stays in the browser.</p><div id="pages" class="stage"></div><form class="signbar card" id="finish"><label>Your name<input id="sign-name" value="${escape(opened.recipient.name)}" required></label><label style="text-transform:none;letter-spacing:0;font-family:Geist,sans-serif"><span style="display:flex;gap:8px"><input id="consent" type="checkbox"> ${escape(opened.consent)}</span></label><button class="btn" type="submit" ${opened.done ? "disabled" : ""}>${opened.done ? "Signed" : "Finish"}</button><p id="err" class="error"></p><p id="done" class="ok"></p></form>`);
+      lockButton();
       const state = { datePreview: opened.datePreview, texts: {}, name: opened.recipient.name, done: opened.done };
       document.querySelector("#sign-name").addEventListener("input", (event) => {
         state.name = event.target.value;

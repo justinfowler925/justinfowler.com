@@ -15,7 +15,7 @@ async function pdf() {
 function harness(fetchImpl) {
   process.env.ADMIN_SECRET = "desk-secret";
   delete process.env.RESEND_API_KEY;
-  const api = createApi(memoryStore(), { fetchImpl });
+  const api = createApi(memoryStore(), { fetchImpl, deskEmails: ["justin@justinfowler.com"] });
   const cookies = new Map();
   async function call(method, action, body, extra = {}) {
     const headers = {
@@ -66,7 +66,8 @@ test("queue does not send mail, and a signer cannot sign early", async () => {
     ],
   });
   assert.equal(created.status, 401);
-  assert.equal((await call("POST", "login", { password: "desk-secret" }, { intent: false })).status, 200);
+  assert.equal((await call("POST", "login", { email: "nope@example.com" }, { intent: false })).status, 401);
+  assert.equal((await call("POST", "login", { email: "justin@justinfowler.com" }, { intent: false })).status, 200);
   const made = await call("POST", "create", {
     title: "Sample lane",
     pdfBase64: await pdf(),
@@ -94,16 +95,21 @@ test("queue does not send mail, and a signer cannot sign early", async () => {
   assert.equal(queued.json.status, "queued");
   assert.equal(fetches, 0);
   const token = queued.json.recipients.find((person) => !person.owner).token;
+  const locked = await call("POST", "complete", { consent: true, signaturePng: PNG, text: {} }, { query: { token }, intent: false });
+  assert.equal(locked.status, 401);
+  assert.equal((await call("POST", "login", { email: "tenant@example.com" }, { intent: false })).status, 200);
   const early = await call("POST", "complete", { consent: true, signaturePng: PNG, text: {} }, { query: { token }, intent: false });
   assert.equal(early.status, 423);
   const held = await call("GET", "open", null, { query: { token }, intent: false });
   assert.equal(held.json.held, true);
+  const denied = await call("POST", "create", { title: "Nope", pdfBase64: await pdf(), recipients: [{ name: "Ada Signer", email: "tenant@example.com" }] });
+  assert.equal(denied.status, 401);
 });
 
 test("owner sign stamps today and ignores a typed date", async () => {
   const { call } = harness(async () => ({ ok: true, text: async () => "" }));
-  await call("POST", "login", { password: "nope" }, { intent: false });
-  await call("POST", "login", { password: "desk-secret" }, { intent: false });
+  assert.equal((await call("POST", "login", { email: "nope@example.com" }, { intent: false })).status, 401);
+  assert.equal((await call("POST", "login", { email: "justin@justinfowler.com" }, { intent: false })).status, 200);
   const made = await call("POST", "create", {
     title: "Sample lane",
     pdfBase64: await pdf(),
@@ -147,7 +153,7 @@ test("send stays queued until mail is connected, then marks the packet sent", as
     fetches += 1;
     return { ok: true, async text() { return ""; } };
   });
-  await call("POST", "login", { password: "desk-secret" }, { intent: false });
+  await call("POST", "login", { email: "justin@justinfowler.com" }, { intent: false });
   const made = await call("POST", "create", {
     title: "Sample lane",
     pdfBase64: await pdf(),
@@ -175,6 +181,7 @@ test("send stays queued until mail is connected, then marks the packet sent", as
   const list = await call("GET", "get", null, { query: { id } });
   assert.equal(list.json.status, "sent");
   const token = list.json.recipients[0].token;
+  await call("POST", "login", { email: "tenant@example.com" }, { intent: false });
   const finished = await call("POST", "complete", {
     consent: true,
     signaturePng: PNG,
