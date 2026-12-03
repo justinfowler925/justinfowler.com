@@ -281,7 +281,19 @@
       };
       activeRecipient = packet.recipients[0]?.id || "";
       const side = document.querySelector("#side");
-      side.innerHTML = `<div class="row" style="margin-bottom:12px"><button class="tool on" data-tool="signature" type="button">Signature</button><button class="tool" data-tool="text" type="button">Text</button><button class="tool" data-tool="date" type="button">Auto date</button></div><label>Assign to<select id="who">${packet.recipients.map((person) => `<option value="${escape(person.id)}">${escape(person.name)} · ${escape(person.role)}</option>`).join("")}</select></label><p class="lede">Click the page to drop a field. Drag a field to move it.</p><label>Email subject<input id="subject" value="${escape(packet.emailSubject || `Please sign: ${packet.title}`)}"></label><label>Email<textarea id="body">${escape(packet.emailBody || "")}</textarea></label><div class="row"><button class="btn" id="queue" type="button">Queue for review</button><button class="btn quiet" id="send" type="button">Review send</button></div><p id="note" class="lede"></p><div id="links" class="lede"></div><p id="err" class="error"></p>`;
+      side.innerHTML = `<div class="row" style="margin-bottom:12px"><button class="tool on" data-tool="signature" type="button">Signature</button><button class="tool" data-tool="text" type="button">Text</button><button class="tool" data-tool="date" type="button">Auto date</button></div><label>Assign to<select id="who">${packet.recipients.map((person) => `<option value="${escape(person.id)}">${escape(person.name)} · ${escape(person.role)}</option>`).join("")}</select></label><p class="lede">Click the page to drop a field. Drag a field to move it.</p><label>Replace PDF<input id="swap" type="file" accept="application/pdf"></label><label>Email subject<input id="subject" value="${escape(packet.emailSubject || `Please sign: ${packet.title}`)}"></label><label>Email<textarea id="body">${escape(packet.emailBody || "")}</textarea></label><div class="row"><button class="btn" id="queue" type="button">Queue for review</button><button class="btn quiet" id="send" type="button">Review send</button></div><p id="note" class="lede"></p><div id="links" class="lede"></div><p id="err" class="error"></p>`;
+      document.querySelector("#swap").addEventListener("change", async (event) => {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        let binary = "";
+        for (let index = 0; index < bytes.length; index += 0x8000) binary += String.fromCharCode(...bytes.subarray(index, index + 0x8000));
+        try {
+          await api("replace", { method: "POST", query: { id }, body: { pdfBase64: btoa(binary) } });
+          document.querySelector("#note").textContent = "PDF replaced. No email sent.";
+          await draw();
+        } catch (error) { document.querySelector("#err").textContent = error.message; }
+      });
       document.querySelector("#links").innerHTML = packet.recipients.filter((person) => person.token).map((person) => `<p>${escape(person.name)} · <a href="/sign/?s=${encodeURIComponent(person.token)}">signing link</a></p>`).join("");
       if (!packet.emailBody) document.querySelector("#body").value = `${packet.recipients.find((person) => !person.owner)?.name.split(" ")[0] || "Hello"},\n\nOpen this link and type your name. The date is already filled in. Nothing opens in Acrobat.\n\n{{link}}\n\nJustin Fowler`;
       side.querySelectorAll(".tool").forEach((button) => button.onclick = () => {
