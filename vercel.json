@@ -40,6 +40,15 @@
       ]
     },
     {
+      "source": "/sign/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
       "source": "/tools/(.*)",
       "headers": [
         {
@@ -74,6 +83,9 @@
       "maxDuration": 120
     },
     "api/hollywood-feedback-control.js": {
+      "maxDuration": 30
+    },
+    "api/signet.js": {
       "maxDuration": 30
     }
   }

@@ -1,5 +1,7 @@
 # justinfowler.com
 
+`/sign/` is the contract desk on this site. Packets stay in the connected private Blob store. The desk password is `ADMIN_SECRET`, or `HOLLYWOOD_FEEDBACK_ADMIN_SECRET` when that is unset. Mail sends from `Justin Fowler <contracts@justinfowler.com>` only when `RESEND_API_KEY` is set. Queue does not send.
+
 Public landing page for Justin Fowler. Static pages with a small Vercel Functions backend for private Hollywood feedback.
 
 ## Stack

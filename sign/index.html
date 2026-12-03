@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sign · Justin Fowler</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Geist:wght@400;560&family=Great+Vibes&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; --ink: #0c0a09; --paper: #f5f0e8; --ember: #fb923c; --mute: #a8a29e; --line: #292524; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--ink); color: var(--paper); font-family: Geist, sans-serif; }
+    body { min-height: 100vh; }
+    a { color: inherit; }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 64px; }
+    header { display: flex; justify-content: space-between; gap: 16px; align-items: end; margin-bottom: 28px; }
+    .mark { font-family: "JetBrains Mono", monospace; letter-spacing: .14em; font-size: 12px; color: var(--ember); }
+    h1 { font-family: Fraunces, serif; font-weight: 560; font-size: clamp(40px, 6vw, 68px); line-height: .95; margin: 8px 0 0; }
+    .lede { max-width: 42rem; color: var(--mute); line-height: 1.5; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .card, .panel { border: 1px solid var(--line); background: #141210; border-radius: 18px; padding: 18px; }
+    label { display: grid; gap: 6px; font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+    input, textarea, select { background: #0c0a09; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; text-transform: none; letter-spacing: 0; font-family: Geist, sans-serif; font-size: 15px; }
+    textarea { min-height: 120px; resize: vertical; }
+    .btn { border: 0; background: var(--ember); color: #1c0f06; border-radius: 999px; padding: 10px 16px; font-weight: 560; }
+    .btn.quiet, .tool { background: transparent; color: var(--paper); border: 1px solid var(--line); }
+    .tool.on { border-color: var(--ember); color: var(--ember); }
+    .error { color: #fca5a5; }
+    .ok { color: #86efac; }
+    .list { display: grid; gap: 10px; }
+    .packet { display: flex; justify-content: space-between; gap: 12px; align-items: center; text-decoration: none; padding: 14px; border-radius: 14px; border: 1px solid var(--line); }
+    .grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; }
+    .stage { min-width: 0; display: grid; gap: 16px; }
+    .page { position: relative; width: min(100%, 820px); margin: 0 auto; background: white; border-radius: 8px; overflow: hidden; }
+    .page img { display: block; width: 100%; height: auto; }
+    .field { position: absolute; border: 1.5px dashed #9a3412; background: rgba(251, 146, 60, .16); color: #7c2d12; overflow: hidden; }
+    .field button, .field input { width: 100%; height: 100%; border: 0; background: transparent; color: #1c1917; padding: 2px 4px; text-align: left; }
+    .field .script { font-family: "Great Vibes", cursive; font-size: 28px; line-height: 1; color: #1c1917; padding: 4px 8px; }
+    .signbar { display: grid; gap: 12px; margin-top: 16px; }
+    @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } header { align-items: start; flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <main class="wrap" id="app">Loading the desk.</main>
+  <script type="module">
+    const params = new URLSearchParams(location.search);
+    const token = params.get("s") || "";
+    const packetId = params.get("id") || "";
+    const app = document.querySelector("#app");
+    let tool = "signature";
+    let activeRecipient = "";
+
+    async function api(action, options = {}) {
+      const query = new URLSearchParams({ action, ...(options.query || {}) });
+      const response = await fetch(`/api/signet?${query}`, {
+        method: options.method || "GET",
+        credentials: "include",
+        headers: {
+          "content-type": "application/json",
+          "x-signet": "1",
+        },
+        body: options.body ? JSON.stringify(options.body) : undefined,
+      });
+      const type = response.headers.get("content-type") || "";
+      if (type.includes("pdf")) return response;
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(body.error || "The request failed.");
+      return body;
+    }
+
+    function escape(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    }
+
+    function shell(title, body) {
+      app.innerHTML = `<header><div><div class="mark">JUSTIN FOWLER · SIGN</div><h1>${escape(title)}</h1></div><div class="row" id="nav"></div></header>${body}`;
+    }
+
+    async function renderPdf(url, host, fields, mode, state) {
+      host.innerHTML = "Opening the PDF in the browser.";
+      const response = await fetch(url, { credentials: "include" });
+      if (!response.ok) throw new Error("The PDF could not be opened.");
+      const data = new Uint8Array(await response.arrayBuffer());
+      const pdfjs = await import("/sign/pdfjs/pdf.min.mjs");
+      pdfjs.GlobalWorkerOptions.workerSrc = "/sign/pdfjs/pdf.worker.min.mjs";
+      const doc = await pdfjs.getDocument({ data }).promise;
+      host.innerHTML = "";
+      for (let number = 1; number <= doc.numPages; number += 1) {
+        const page = await doc.getPage(number);
+        const base = page.getViewport({ scale: 1 });
+        const width = Math.min(820, host.clientWidth || 640);
+        const viewport = page.getViewport({ scale: width / base.width });
+        const canvas = document.createElement("canvas");
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(viewport.width * ratio);
+        canvas.height = Math.floor(viewport.height * ratio);
+        const context = canvas.getContext("2d");
+        context.scale(ratio, ratio);
+        await page.render({ canvas, canvasContext: context, viewport }).promise;
+        const box = document.createElement("div");
+        box.className = "page";
+        const img = document.createElement("img");
+        img.src = canvas.toDataURL("image/jpeg", 0.85);
+        img.alt = `Page ${number}`;
+        box.append(img);
+        const pageIndex = number - 1;
+        for (const field of fields.filter((item) => item.page === pageIndex)) {
+          box.append(fieldNode(field, mode, state, box));
+        }
+        if (mode === "edit") {
+          img.addEventListener("click", (event) => {
+            const rect = box.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width;
+            const y = (event.clientY - rect.top) / rect.height;
+            state.place(pageIndex, Math.min(0.9, Math.max(0, x)), Math.min(0.92, Math.max(0, y)));
+          });
+        }
+        host.append(box);
+      }
+    }
+
+    function fieldNode(field, mode, state, box) {
+      const node = document.createElement("div");
+      node.className = "field";
+      node.style.left = `${field.x * 100}%`;
+      node.style.top = `${field.y * 100}%`;
+      node.style.width = `${field.w * 100}%`;
+      node.style.height = `${field.h * 100}%`;
+      if (field.type === "date") {
+        const shown = field.value || (field.mine || mode === "edit" ? state.datePreview : "");
+        node.innerHTML = `<button type="button" tabindex="-1">${escape(shown || "Date")}</button>`;
+      } else if (field.type === "text" && mode === "sign" && field.mine && !state.done) {
+        const input = document.createElement("input");
+        input.value = state.texts[field.id] || "";
+        input.placeholder = field.label || "Text";
+        input.addEventListener("input", () => { state.texts[field.id] = input.value; });
+        node.append(input);
+      } else if (field.type === "signature" && (field.value || (mode === "sign" && field.mine && state.name))) {
+        node.innerHTML = `<div class="script">${escape(field.value || state.name)}</div>`;
+      } else {
+        const who = state.names?.[field.recipientId] || "";
+        node.innerHTML = `<button type="button">${escape(field.type)}${who ? ` · ${escape(who)}` : ""}</button>`;
+      }
+      if (mode === "edit") {
+        node.addEventListener("pointerdown", (event) => {
+          if (event.target.closest("input")) return;
+          event.preventDefault();
+          event.stopPropagation();
+          const rect = box.getBoundingClientRect();
+          const move = (point) => {
+            field.x = Math.min(0.95, Math.max(0, (point.clientX - rect.left) / rect.width - field.w / 2));
+            field.y = Math.min(0.95, Math.max(0, (point.clientY - rect.top) / rect.height - field.h / 2));
+            node.style.left = `${field.x * 100}%`;
+            node.style.top = `${field.y * 100}%`;
+          };
+          const up = () => {
+            window.removeEventListener("pointermove", move);
+            window.removeEventListener("pointerup", up);
+            state.save();
+          };
+          window.addEventListener("pointermove", move);
+          window.addEventListener("pointerup", up);
+        });
+      }
+      return node;
+    }
+
+    function typedSignature(name) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 900;
+      canvas.height = 240;
+      const context = canvas.getContext("2d");
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.fillStyle = "#1c1917";
+      context.font = "140px 'Great Vibes', cursive";
+      context.textBaseline = "middle";
+      context.fillText(name, 24, 130);
+      return canvas.toDataURL("image/png");
+    }
+
+    async function desk() {
+      let session;
+      try { session = await api("session"); } catch (error) { session = { ok: false, error: error.message }; }
+      if (!session.ok) {
+        shell("Sign", `<form class="card" id="login" style="max-width:420px;display:grid;gap:12px"><p class="lede">Contracts you send from this site. The other person types their name in the browser.</p><label>Desk password<input name="password" type="password" autocomplete="current-password" required></label><button class="btn" type="submit">Unlock</button><p class="error" id="err"></p></form>`);
+        document.querySelector("#login").addEventListener("submit", async (event) => {
+          event.preventDefault();
+          try {
+            await api("login", { method: "POST", body: { password: new FormData(event.target).get("password") } });
+            desk();
+          } catch (error) { document.querySelector("#err").textContent = error.message; }
+        });
+        return;
+      }
+      if (packetId) return editor(packetId);
+      shell("Sign", `<div class="row" style="margin-bottom:18px"><a class="btn" href="/sign/?new=1">New packet</a></div><div class="list" id="list"></div>`);
+      document.querySelector("#nav").innerHTML = `<button class="btn quiet" id="out" type="button">Lock</button>`;
+      document.querySelector("#out").onclick = async () => { await api("logout", { method: "POST" }); location.href = "/sign/"; };
+      if (params.get("new")) return composer();
+      const data = await api("list");
+      const list = document.querySelector("#list");
+      if (!data.envelopes.length) {
+        list.innerHTML = `<div class="card"><p>No packets yet. Upload a PDF, place the signature and the blanks, and queue the email. Nothing sends until you say so.</p></div>`;
+        return;
+      }
+      list.innerHTML = data.envelopes.map((item) => `<a class="packet" href="/sign/?id=${encodeURIComponent(item.id)}"><span><strong>${escape(item.title)}</strong><br><span class="lede">${escape(item.status)}</span></span><span class="mark">${escape(item.recipients.map((person) => person.name).join(" · "))}</span></a>`).join("");
+    }
+
+    async function composer() {
+      shell("New packet", `<form class="card" id="make" style="display:grid;gap:12px;max-width:640px"><label>Title<input name="title" required></label><label>PDF<input name="pdf" type="file" accept="application/pdf" required></label><label>Signer name<input name="name" required></label><label>Signer email<input name="email" type="email" required></label><label>Signer role<input name="role" value="Signer"></label><label style="text-transform:none;letter-spacing:0;font-family:Geist,sans-serif"><span style="display:flex;gap:8px;align-items:center"><input name="also" type="checkbox" checked> I sign too, as Landlord</span></label><button class="btn" type="submit">Create packet</button><p class="error" id="err"></p></form>`);
+      document.querySelector("#make").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const form = new FormData(event.target);
+        const file = form.get("pdf");
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        let binary = "";
+        for (let index = 0; index < bytes.length; index += 0x8000) {
+          binary += String.fromCharCode(...bytes.subarray(index, index + 0x8000));
+        }
+        const recipients = [{ name: form.get("name"), email: form.get("email"), role: form.get("role") || "Signer" }];
+        if (form.get("also")) recipients.push({ name: "Justin Fowler", role: "Landlord", owner: true });
+        try {
+          const made = await api("create", { method: "POST", body: { title: form.get("title"), pdfBase64: btoa(binary), recipients } });
+          location.href = `/sign/?id=${encodeURIComponent(made.id)}`;
+        } catch (error) { document.querySelector("#err").textContent = error.message; }
+      });
+    }
+
+    async function editor(id) {
+      const packet = await api("get", { query: { id } });
+      shell(packet.title, `<p class="lede">${escape(packet.status)}. People sign in the browser by typing their name. Dates stamp themselves. Queued mail does not send.</p><div class="grid"><div class="stage" id="pages"></div><aside class="panel" id="side"></aside></div>`);
+      const state = {
+        datePreview: packet.datePreview,
+        texts: {},
+        name: "",
+        names: Object.fromEntries(packet.recipients.map((person) => [person.id, person.name])),
+        fields: packet.fields.map((field) => ({ ...field })),
+        place(page, x, y) {
+          const recipientId = activeRecipient || packet.recipients[0].id;
+          const size = tool === "signature" ? { w: 0.34, h: 0.05 } : tool === "date" ? { w: 0.32, h: 0.032 } : { w: 0.4, h: 0.04 };
+          state.fields.push({ recipientId, type: tool, page, x, y, ...size, label: tool === "text" ? "Text" : tool, required: true, value: null });
+          state.save();
+        },
+        async save() {
+          const saved = await api("fields", { method: "POST", query: { id }, body: { fields: state.fields } });
+          state.fields = saved.fields;
+          draw();
+        },
+      };
+      activeRecipient = packet.recipients[0]?.id || "";
+      const side = document.querySelector("#side");
+      side.innerHTML = `<div class="row" style="margin-bottom:12px"><button class="tool on" data-tool="signature" type="button">Signature</button><button class="tool" data-tool="text" type="button">Text</button><button class="tool" data-tool="date" type="button">Auto date</button></div><label>Assign to<select id="who">${packet.recipients.map((person) => `<option value="${escape(person.id)}">${escape(person.name)} · ${escape(person.role)}</option>`).join("")}</select></label><p class="lede">Click the page to drop a field. Drag a field to move it.</p><label>Email subject<input id="subject" value="${escape(packet.emailSubject || `Please sign: ${packet.title}`)}"></label><label>Email<textarea id="body">${escape(packet.emailBody || "")}</textarea></label><div class="row"><button class="btn" id="queue" type="button">Queue for review</button><button class="btn quiet" id="send" type="button">Review send</button></div><p id="note" class="lede"></p><div id="links" class="lede"></div><p id="err" class="error"></p>`;
+      document.querySelector("#links").innerHTML = packet.recipients.filter((person) => person.token).map((person) => `<p>${escape(person.name)} · <a href="/sign/?s=${encodeURIComponent(person.token)}">signing link</a></p>`).join("");
+      if (!packet.emailBody) document.querySelector("#body").value = `${packet.recipients.find((person) => !person.owner)?.name.split(" ")[0] || "Hello"},\n\nOpen this link and type your name. The date is already filled in. Nothing opens in Acrobat.\n\n{{link}}\n\nJustin Fowler`;
+      side.querySelectorAll(".tool").forEach((button) => button.onclick = () => {
+        tool = button.dataset.tool;
+        side.querySelectorAll(".tool").forEach((item) => item.classList.toggle("on", item === button));
+      });
+      document.querySelector("#who").onchange = (event) => { activeRecipient = event.target.value; };
+      document.querySelector("#queue").onclick = async () => {
+        try {
+          const queued = await api("queue", { method: "POST", query: { id }, body: { subject: document.querySelector("#subject").value, body: document.querySelector("#body").value } });
+          document.querySelector("#note").textContent = `Queued. No email sent. Status: ${queued.status}.`;
+        } catch (error) { document.querySelector("#err").textContent = error.message; }
+      };
+      document.querySelector("#send").onclick = async (event) => {
+        if (event.target.dataset.armed !== "1") {
+          event.target.dataset.armed = "1";
+          event.target.textContent = "Send now";
+          return;
+        }
+        try {
+          await api("send", { method: "POST", query: { id }, body: {} });
+          document.querySelector("#note").textContent = "Sent.";
+        } catch (error) { document.querySelector("#err").textContent = error.message; }
+      };
+      const owner = packet.recipients.find((person) => person.owner && person.status !== "signed");
+      if (owner && ["draft", "queued", "sent"].includes(packet.status)) {
+        const sign = document.createElement("button");
+        sign.className = "btn quiet";
+        sign.type = "button";
+        sign.textContent = "Sign as Justin";
+        sign.onclick = async () => {
+          try {
+            await api("owner-sign", { method: "POST", query: { id }, body: { consent: true, signaturePng: typedSignature("Justin Fowler"), text: {} } });
+            location.reload();
+          } catch (error) { document.querySelector("#err").textContent = error.message; }
+        };
+        side.append(sign);
+      }
+      async function draw() {
+        const latest = await api("get", { query: { id } });
+        state.fields = latest.fields;
+        state.datePreview = latest.datePreview;
+        await renderPdf(`/api/signet?action=pdf&id=${encodeURIComponent(id)}&which=original`, document.querySelector("#pages"), state.fields, "edit", state);
+      }
+      await draw();
+    }
+
+    async function signer() {
+      const opened = await api("open", { query: { token } });
+      if (opened.held) {
+        shell(opened.title, `<p class="lede">${escape(opened.message)}</p>`);
+        return;
+      }
+      shell(opened.title, `<p class="lede">Type your name. The date is already today. This stays in the browser.</p><div id="pages" class="stage"></div><form class="signbar card" id="finish"><label>Your name<input id="sign-name" value="${escape(opened.recipient.name)}" required></label><label style="text-transform:none;letter-spacing:0;font-family:Geist,sans-serif"><span style="display:flex;gap:8px"><input id="consent" type="checkbox"> ${escape(opened.consent)}</span></label><button class="btn" type="submit" ${opened.done ? "disabled" : ""}>${opened.done ? "Signed" : "Finish"}</button><p id="err" class="error"></p><p id="done" class="ok"></p></form>`);
+      const state = { datePreview: opened.datePreview, texts: {}, name: opened.recipient.name, done: opened.done };
+      document.querySelector("#sign-name").addEventListener("input", (event) => {
+        state.name = event.target.value;
+        document.querySelectorAll(".script").forEach((node) => { if (!node.dataset.frozen) node.textContent = state.name; });
+      });
+      await renderPdf(`/api/signet?action=sign-pdf&token=${encodeURIComponent(token)}`, document.querySelector("#pages"), opened.fields, opened.done ? "view" : "sign", state);
+      if (opened.done) {
+        document.querySelector("#done").innerHTML = `You're done. <a href="/api/signet?action=sign-pdf&token=${encodeURIComponent(token)}">Save a copy</a>.`;
+        return;
+      }
+      document.querySelector("#finish").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!document.querySelector("#consent").checked) {
+          document.querySelector("#err").textContent = "Sign only if you agree to the electronic signature.";
+          return;
+        }
+        try {
+          const result = await api("complete", { method: "POST", query: { token }, body: { consent: true, signaturePng: typedSignature(state.name.trim()), text: state.texts } });
+          document.querySelector("#done").innerHTML = `You're done. The signed copy is on this page. <a href="/api/signet?action=sign-pdf&token=${encodeURIComponent(token)}">Save a copy</a>.`;
+          document.querySelector("#err").textContent = "";
+          if (result.done) document.querySelector("button[type=submit]").disabled = true;
+        } catch (error) { document.querySelector("#err").textContent = error.message; }
+      });
+    }
+
+    if (token) signer().catch((error) => { app.textContent = error.message; });
+    else desk().catch((error) => { app.textContent = error.message; });
+  </script>
+</body>
+</html>

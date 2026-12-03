@@ -25,3 +25,4 @@ jobs:
       - run: node tests/hollywood-developer-review.test.mjs
       - run: npm ci
       - run: npm run test:feedback
+      - run: node --test tests/signet.test.mjs
