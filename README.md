@@ -1,6 +1,6 @@
 # justinfowler.com
 
-`/sign/?s=` is the signing page. Packets are managed in Alicia, which signs requests with the contract-desk key. The signed copy is mailed from `Justin Fowler <justin@justinfowler.com>` when `SIGNET_SMTP_HOST`, `SIGNET_SMTP_USER`, and `SIGNET_SMTP_PASS` are set. Queue does not send the invite.
+`/sign/?s=` is the signing page. Packets are managed in Alicia, which signs requests with the contract-desk key. When everyone has signed, Alicia mails the PDF from `justin@justinfowler.com` through the personal Gmail account that is already reading that mailbox. Queue does not send the invite.
 
 Public landing page for Justin Fowler. Static pages with a small Vercel Functions backend for private Hollywood feedback.
 
