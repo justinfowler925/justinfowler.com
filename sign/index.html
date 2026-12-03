@@ -274,9 +274,18 @@
           state.save();
         },
         async save() {
-          const saved = await api("fields", { method: "POST", query: { id }, body: { fields: state.fields } });
-          state.fields = saved.fields;
-          draw();
+          try {
+            const saved = await api("fields", { method: "POST", query: { id }, body: { fields: state.fields } });
+            state.fields = saved.fields;
+            const note = document.querySelector("#note");
+            const err = document.querySelector("#err");
+            if (note) note.textContent = "Saved. You can keep moving fields until someone signs.";
+            if (err) err.textContent = "";
+            draw();
+          } catch (error) {
+            const err = document.querySelector("#err");
+            if (err) err.textContent = error.message;
+          }
         },
       };
       activeRecipient = packet.recipients[0]?.id || "";
@@ -304,7 +313,7 @@
       document.querySelector("#queue").onclick = async () => {
         try {
           const queued = await api("queue", { method: "POST", query: { id }, body: { subject: document.querySelector("#subject").value, body: document.querySelector("#body").value } });
-          document.querySelector("#note").textContent = `Queued. No email sent. Status: ${queued.status}.`;
+          document.querySelector("#note").textContent = queued.status === "queued" ? "Queued. No email sent. You can still move the fields." : "Saved. You can still move the fields.";
         } catch (error) { document.querySelector("#err").textContent = error.message; }
       };
       document.querySelector("#send").onclick = async (event) => {

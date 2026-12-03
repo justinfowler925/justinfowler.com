@@ -175,6 +175,21 @@ test("send hands the invite to Gmail and does not call a mail api", async () => 
   assert.equal(sent.json.status, "sent");
   assert.match(sent.json.delivery[0].gmail, /^https:\/\/mail\.google\.com\/mail\/\?/);
   assert.match(sent.json.delivery[0].text, /\/sign\/\?s=/);
+  const moved = await call("POST", "fields", {
+    fields: [
+      { recipientId: tenant, type: "signature", page: 0, x: 0.2, y: 0.55, w: 0.3, h: 0.05 },
+      { id: "date_tenant_1", recipientId: tenant, type: "date", page: 0, x: 0.55, y: 0.55, w: 0.32, h: 0.04 },
+      { id: "text_tenant_1", recipientId: tenant, type: "text", page: 0, x: 0.2, y: 0.4, w: 0.4, h: 0.04, label: "Address" },
+    ],
+  }, { query: { id } });
+  assert.equal(moved.status, 200, JSON.stringify(moved.json));
+  assert.equal(moved.json.fields.find((field) => field.type === "signature").x, 0.2);
+  const stillSent = await call("POST", "queue", { subject: "Please sign", body: "Sign\n\n{{link}}\n" }, { query: { id } });
+  assert.equal(stillSent.status, 200, JSON.stringify(stillSent.json));
+  assert.equal(stillSent.json.status, "sent");
+  const again = await call("POST", "send", {}, { query: { id } });
+  assert.equal(again.status, 200);
+  assert.match(again.json.delivery[0].gmail, /^https:\/\/mail\.google\.com\/mail\/\?/);
   const list = await call("GET", "get", null, { query: { id } });
   assert.equal(list.json.status, "sent");
   const token = list.json.recipients[0].token;
@@ -188,5 +203,14 @@ test("send hands the invite to Gmail and does not call a mail api", async () => 
   assert.equal(finished.json.done, true);
   const date = finished.json.fields.find((field) => field.id === "date_tenant_1");
   assert.equal(date.value, signedDate(new Date()));
+  const locked = await call("POST", "fields", {
+    fields: [{ recipientId: tenant, type: "signature", page: 0, x: 0.3, y: 0.5, w: 0.3, h: 0.05 }],
+  }, { query: { id } });
+  assert.equal(locked.status, 409);
+  await call("POST", "login", { email: "justin@justinfowler.com" }, { intent: false });
+  const lockedDesk = await call("POST", "fields", {
+    fields: [{ recipientId: tenant, type: "signature", page: 0, x: 0.3, y: 0.5, w: 0.3, h: 0.05 }],
+  }, { query: { id } });
+  assert.equal(lockedDesk.status, 409);
   delete process.env.RESEND_API_KEY;
 });
