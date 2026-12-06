@@ -173,7 +173,8 @@ test("send hands the invite to Gmail and does not call a mail api", async () => 
   assert.equal(fetches, 0);
   assert.equal(sent.status, 200);
   assert.equal(sent.json.status, "sent");
-  assert.match(sent.json.delivery[0].gmail, /^https:\/\/mail\.google\.com\/mail\/\?/);
+  assert.equal(sent.json.delivery[0].gmail, undefined);
+  assert.match(sent.json.events.find((event) => event.type === "sent").detail, /^Marked sent for tenant@example.com$/);
   assert.match(sent.json.delivery[0].text, /\/sign\/\?s=/);
   const moved = await call("POST", "fields", {
     fields: [
@@ -189,10 +190,16 @@ test("send hands the invite to Gmail and does not call a mail api", async () => 
   assert.equal(stillSent.json.status, "sent");
   const again = await call("POST", "send", {}, { query: { id } });
   assert.equal(again.status, 200);
-  assert.match(again.json.delivery[0].gmail, /^https:\/\/mail\.google\.com\/mail\/\?/);
+  assert.equal(again.json.events.filter((event) => event.type === "sent").length, 1);
   const list = await call("GET", "get", null, { query: { id } });
   assert.equal(list.json.status, "sent");
   const token = list.json.recipients[0].token;
+  const lockedOpen = await call("GET", "open", null, { query: { token }, intent: false });
+  assert.equal(lockedOpen.json.locked, true);
+  assert.equal(lockedOpen.json.fields, undefined);
+  assert.equal((await call("GET", "sign-pdf", null, { query: { token }, intent: false })).status, 401);
+  assert.equal((await call("POST", "unlock", { email: "other@example.com" }, { query: { token }, intent: false })).status, 401);
+  assert.equal((await call("POST", "unlock", { email: "tenant@example.com" }, { query: { token }, intent: false })).status, 200);
   const finished = await call("POST", "complete", {
     consent: true,
     signaturePng: PNG,

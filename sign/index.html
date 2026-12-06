@@ -316,25 +316,8 @@
           document.querySelector("#note").textContent = queued.status === "queued" ? "Queued. No email sent. You can still move the fields." : "Saved. You can still move the fields.";
         } catch (error) { document.querySelector("#err").textContent = error.message; }
       };
-      document.querySelector("#send").onclick = async (event) => {
-        if (event.target.dataset.armed !== "1") {
-          event.target.dataset.armed = "1";
-          event.target.textContent = "Open in Gmail";
-          return;
-        }
-        const popup = window.open("", "_blank");
-        try {
-          const sent = await api("send", { method: "POST", query: { id }, body: {} });
-          const gmail = sent.delivery?.[0]?.gmail;
-          if (gmail && popup) popup.location.href = gmail;
-          else if (gmail) location.href = gmail;
-          else popup?.close();
-          document.querySelector("#note").textContent = "Gmail has the invite. Send it there. Nothing to pay.";
-          document.querySelector("#err").textContent = "";
-        } catch (error) {
-          popup?.close();
-          document.querySelector("#err").textContent = error.message;
-        }
+      document.querySelector("#send").onclick = async () => {
+        document.querySelector("#note").textContent = "Send the invite from Alicia. This page does not open Gmail.";
       };
       const owner = packet.recipients.find((person) => person.owner && person.status !== "signed");
       if (deskMode && owner && ["draft", "queued", "sent"].includes(packet.status)) {
@@ -359,8 +342,23 @@
       await draw();
     }
 
+    function signerUnlock(message = "") {
+      shell("Sign", `<form class="card" id="login" style="max-width:24rem;display:grid;gap:12px"><p class="lede">Type the email the invite was sent to.</p><label>Email<input name="email" type="email" autocomplete="email" required></label><button class="btn" type="submit">Unlock</button><p class="error" id="err">${escape(message)}</p></form>`);
+      document.querySelector("#login").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        try {
+          await api("unlock", { method: "POST", query: { token }, body: { email: new FormData(event.target).get("email") } });
+          signer();
+        } catch (error) { document.querySelector("#err").textContent = error.message; }
+      });
+    }
+
     async function signer() {
       const opened = await api("open", { query: { token } });
+      if (opened.locked) {
+        signerUnlock();
+        return;
+      }
       if (opened.held) {
         shell(opened.title, `<p class="lede">${escape(opened.message)}</p><div id="pages" class="stage"></div>`);
         lockButton();
