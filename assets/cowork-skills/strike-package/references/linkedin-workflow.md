@@ -1,24 +1,25 @@
 # LinkedIn Research Workflow
 
-Use LinkedIn to enrich professional meeting preparation with the target’s profile, recent professional posts, articles, newsletters, comments, and relevant relationship context. Support both public evidence and information the user can access through their own account. Keep collection bounded to the target and the meeting objective.
+Use LinkedIn to enrich professional meeting preparation with the target’s profile, recent professional posts, articles, newsletters, comments, and relevant relationship context. LinkedIn evidence reaches the brief through the user: the user reviews LinkedIn in their own account and supplies what is relevant. Keep collection bounded to the target and the meeting objective.
 
 ## Choose an available access route
 
-1. Discover available connector or API tools and inspect their supported operations. Prefer a suitable authorized read-only integration; do not claim that a LinkedIn connector or a particular feed, connections, or content endpoint exists without checking.
-2. Use public pages for accessible profile and content evidence.
-3. If account-visible research is requested and browser tooling supports it, use a separate hidden in-app browser tab. Inspect the actual session state. Do not take over user-owned tabs or assume authentication carries across browsers. Close agent-created tabs when finished.
-4. If the hidden session lacks access, explain the limitation and continue public research. Help the user supply relevant post links, copied excerpts, screenshots, or an account export they already have. Links alone may still require authentication. Ask for the smallest useful subset, not an entire account archive by default. Do not ask for passwords, cookies, session tokens, or MFA codes.
+Never load linkedin.com with an agent: no browser automation, hidden or visible tab, page fetch, or scraper, signed in or not. LinkedIn's User Agreement prohibits bots and automated access, and it restricts the member account whose session was used. This applies even to a single profile view and even when the user offers their session.
 
-Use the user's existing authorization for read-only research; do not repeatedly ask permission for each source. Authentication or foreground browser interaction, if needed, must be handled explicitly with the user. Never bypass login barriers, access restrictions, rate limits, or anti-bot controls. If access fails, report the gap and use another authorized route rather than repeatedly retrying.
+1. Discover available connector or API tools and inspect their supported operations. Use only an official LinkedIn API integration the organization has licensed; do not claim that a LinkedIn connector or a particular feed, connections, or content endpoint exists without checking.
+2. Use official non-LinkedIn sources (employer biographies, filings, conference pages, reputable reporting) for profile facts. A LinkedIn URL in search results is a discovery cue, not evidence; do not open it.
+3. Ask the user for a small packet from their own review of LinkedIn: relevant post links with copied text, excerpts, screenshots, or an account export they already have. Ask for the smallest useful subset, not an entire account archive. Do not ask for passwords, cookies, session tokens, or MFA codes.
+
+If the user supplies nothing, continue with public non-LinkedIn research and report the gap.
 
 ## Collect the professional evidence
 
 Resolve identity before combining sources. Start with a bounded recent window, normally 90 days, and expand only when the meeting question needs older context. Record the actual period and surfaces reviewed; do not describe a sampled or ranked feed as complete history.
 
-- **Profile:** inspect relevant role, organization, career history, and professional focus. Treat profile claims as self-reported and corroborate current role where practical.
-- **Target-authored content:** capture direct permalinks where available, author, publication date, content type, a concise summary, and the statement that supports a meeting topic. Distinguish original posts, comments, reposts, and the target’s added commentary. A repost or reaction alone does not establish endorsement or a settled opinion.
-- **User’s feed:** inspect target-related items and relevant professional context visible to the user. Distinguish authored content from recommendations, advertisements, and third-party commentary. A feed item proves it was visible in that session, not that the target or user read or endorsed it.
-- **Connections:** inspect only relevant visible connections or mutual connections, or a user-supplied connection export. Record the observed connection and its source date. Do not enumerate unrelated contacts or infer hidden connections, relationship strength, influence, or willingness to introduce. Describe a possible introduction route as a question for the user to validate.
+- **Profile (user-supplied):** use relevant role, organization, career history, and professional focus. Treat profile claims as self-reported and corroborate current role where practical.
+- **Target-authored content (user-supplied):** record direct permalinks where available, author, publication date, content type, a concise summary, and the statement that supports a meeting topic. Distinguish original posts, comments, reposts, and the target’s added commentary. A repost or reaction alone does not establish endorsement or a settled opinion.
+- **User’s feed (user-supplied):** use target-related items the user supplies from their feed. Distinguish authored content from recommendations, advertisements, and third-party commentary. A feed item proves it was visible in that session, not that the target or user read or endorsed it.
+- **Connections (user-supplied):** use only relevant connections or mutual connections the user reports, or a user-supplied connection export. Record the observed connection and its source date. Do not enumerate unrelated contacts or infer hidden connections, relationship strength, influence, or willingness to introduce. Describe a possible introduction route as a question for the user to validate.
 - **Supplied material:** preserve the distinction between the original content date and the date the user supplied it. Skip unrelated rows and personal contact fields in exports. Mark missing authorship, dates, context, or provenance as evidence gaps.
 
 Do not send messages, connection requests, follow requests, reactions, comments, or other account changes as part of research. Outbound communication requires explicit user authorization.
@@ -40,7 +41,7 @@ This is a user-operated research path, not a requirement for the skill or eviden
 1. Open Sales Navigator in your own account. Search for the person and narrow by company or role as needed. Open the lead page and confirm at least two identity details before using it.
 2. Review the lead’s recent activity. Open relevant original posts or comments and keep the author, date, permalink and a short professional takeaway. Start with the last 90 days; record gaps rather than assuming the activity view is complete.
 3. Review visible shared connections for a possible introduction route. If your seat includes TeamLink (Advanced or Advanced Plus), inspect the team connection paths it provides. A displayed connection is a candidate to validate with your colleague, not proof of a close relationship or a promised introduction.
-4. If you want continuing updates, save the lead and optionally its account in Sales Navigator, then review homepage alerts before the meeting. The user can do this directly; an agent should save leads or change alert settings only when asked. An alert is a discovery cue: inspect the underlying source before including a claim.
+4. If you want continuing updates, save the lead and optionally its account in Sales Navigator, then review homepage alerts before the meeting. The user does this; an agent never operates Sales Navigator. An alert is a discovery cue: inspect the underlying source before including a claim.
 5. Supply the research assistant with a small packet: profile/lead link, meeting objective, three to five relevant dated content items, and any introduction candidate you want to validate. If links cannot be opened by the assistant, provide permitted excerpts or screenshots. Omit unrelated contacts and personal contact fields; do not supply login credentials.
 6. Ask: “Use strike-package for [name, role, company] for [meeting objective]. Include these Sales Navigator observations as account-visible or user-supplied evidence. Separate the person’s statements from corroborated facts, identify one introduction route to validate, and cite each meeting angle.”
 

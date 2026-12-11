@@ -1,7 +1,7 @@
 {
   "source": "https://github.com/justinfowler925/strike-package",
-  "revision": "3531809b71ccf1207f88c3e5c1600a562ff304a3",
-  "sourceArchiveSha256": "311fd285671e12ffccbe3c2d9dc054289cf1026113551b81fdff6bb16270b6f1",
-  "originalSkillSha256": "2b23212ae5a81b2247d4be5d48ec162506ba51fe876997d0c560f8af5f1ae748",
-  "adaptation": "Skill and references match upstream; PDF is now the default deliverable (with .docx or other editable formats produced as well when requested, and rendered PDF pages inspected in the quality gate), replacing the earlier .docx default"
+  "revision": "31dc9dd196587df167aaa0ae52165411aa116790",
+  "sourceArchiveSha256": "fcca9fee61addc57a45d4886f610e425c64e2a6ed1ad3e82434df0d70d889afa",
+  "originalSkillSha256": "220b06321ce0a8a611fc1674c798c8dd3a0e2867fc5d46467049a389779699ef",
+  "adaptation": "Skill and references match upstream; agents never load linkedin.com (LinkedIn prohibits automated access), so LinkedIn evidence is user-supplied or from an official licensed API connector"
 }

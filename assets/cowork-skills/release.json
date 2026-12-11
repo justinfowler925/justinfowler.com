@@ -22,9 +22,9 @@
       "name": "strike-package",
       "zip": "strike-package-cowork.zip",
       "files": 7,
-      "bytes": 13974,
-      "sha256": "1a7d30f1795951583835a074ae39b8d3a570e293c37e1ccfe0cacb0a9ec060d9",
-      "sourceRevision": "3531809b71ccf1207f88c3e5c1600a562ff304a3"
+      "bytes": 13893,
+      "sha256": "5f1a12fd46168f3cb2bc34aa78fc9e8f359f026933c2308d65d08976103fe061",
+      "sourceRevision": "31dc9dd196587df167aaa0ae52165411aa116790"
     }
   ]
 }
