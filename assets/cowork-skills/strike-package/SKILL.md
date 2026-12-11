@@ -1,6 +1,6 @@
 ---
 name: strike-package
-description: Create evidence-backed professional pre-meeting briefs using public sources and user-authorized LinkedIn profiles, feeds, connections, and target-authored content. Include verified professional context, strategic relevance, discussion angles, next steps, and risks. Use for executive, government, investor, partner, customer, or other professional meeting preparation; do not facilitate harm, coercion, or surveillance.
+description: Create evidence-backed professional pre-meeting briefs using public sources and LinkedIn material the user supplies. Include verified professional context, strategic relevance, discussion angles, next steps, and risks. Use for executive, government, investor, partner, customer, or other professional meeting preparation; do not facilitate harm, coercion, or surveillance.
 ---
 
 # Strike Package
@@ -26,7 +26,7 @@ Current roles, organizations, regulations, business conditions, and public state
 
 Read [research-standards.md](references/research-standards.md) and follow it for source selection, claim verification, privacy limits, inference labels, and citation coverage.
 
-For optional Sales Navigator steps, including lead activity, shared connections, TeamLink when available, and a user-supplied research packet, use the LinkedIn workflow. When LinkedIn is requested or useful, read [linkedin-workflow.md](references/linkedin-workflow.md). Support public profiles and posts, user-accessible feeds and connections, and the target’s professional content through available authorized tools or user-supplied material. Account-visible evidence must remain distinguishable from public evidence; do not assume an authenticated session or connector exists.
+For optional Sales Navigator steps, including lead activity, shared connections, TeamLink when available, and a user-supplied research packet, use the LinkedIn workflow. When LinkedIn is requested or useful, read [linkedin-workflow.md](references/linkedin-workflow.md). Never load linkedin.com with an agent, signed in or not: LinkedIn prohibits automated access and restricts the account used. LinkedIn profiles, posts, feeds and connections reach the brief only as material the user supplies from their own review, or through an official licensed LinkedIn API connector. Account-visible evidence must remain distinguishable from public evidence; do not assume a connector exists.
 
 Build a claim-source ledger before writing. At minimum, verify:
 
