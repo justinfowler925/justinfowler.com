@@ -3,6 +3,7 @@ import { createHash, generateKeyPairSync, sign } from "node:crypto";
 import { test } from "node:test";
 import { PDFDocument } from "pdf-lib";
 import { createApi, memoryStore, signedDate } from "../lib/signet.js";
+import { captureRawBody, ownerAuthed } from "../lib/signet-owner.js";
 
 const PNG =
   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
@@ -263,4 +264,23 @@ test("the customer email does not open the desk, and an owner signature does", a
     body: { email: "tenant@example.com" },
   }, denied);
   assert.equal(denied.statusCode, 401);
+});
+
+test("owner auth uses the raw POST body, not the parsed object", async () => {
+  const { publicKey, privateKey } = generateKeyPairSync("ed25519");
+  const pem = publicKey.export({ type: "spki", format: "pem" });
+  const raw = JSON.stringify({ consent: true, text: {} });
+  const time = String(Date.now());
+  const path = "/api/signet?action=owner-sign&id=packet";
+  const hash = createHash("sha256").update(raw).digest("base64url");
+  const sig = sign(null, Buffer.from(`${time}\nPOST\n${path}\n${hash}`), privateKey).toString("base64url");
+  const headers = { "x-signet-time": time, "x-signet-sig": sig };
+  assert.equal(ownerAuthed({ method: "POST", url: path, headers, rawBody: raw, body: { consent: true, text: {} } }, pem), true);
+  assert.equal(ownerAuthed({ method: "POST", url: path, headers, body: { consent: true, text: {} } }, pem), false);
+  async function* chunks() {
+    yield Buffer.from(raw.slice(0, 8));
+    yield Buffer.from(raw.slice(8));
+  }
+  const captured = await captureRawBody(chunks());
+  assert.equal(captured, raw);
 });
