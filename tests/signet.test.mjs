@@ -3,7 +3,7 @@ import { createHash, generateKeyPairSync, sign } from "node:crypto";
 import { test } from "node:test";
 import { PDFDocument } from "pdf-lib";
 import { createApi, memoryStore, signedDate } from "../lib/signet.js";
-import { captureRawBody, ownerAuthed } from "../lib/signet-owner.js";
+import { canonicalJson, captureRawBody, ownerAuthed } from "../lib/signet-owner.js";
 
 const PNG =
   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
@@ -276,11 +276,27 @@ test("owner auth uses the raw POST body, not the parsed object", async () => {
   const sig = sign(null, Buffer.from(`${time}\nPOST\n${path}\n${hash}`), privateKey).toString("base64url");
   const headers = { "x-signet-time": time, "x-signet-sig": sig };
   assert.equal(ownerAuthed({ method: "POST", url: path, headers, rawBody: raw, body: { consent: true, text: {} } }, pem), true);
-  assert.equal(ownerAuthed({ method: "POST", url: path, headers, body: { consent: true, text: {} } }, pem), false);
+  const spaced = '{"text": {}, "consent": true}';
+  const spacedHash = createHash("sha256").update(spaced).digest("base64url");
+  const spacedSig = sign(null, Buffer.from(`${time}\nPOST\n${path}\n${spacedHash}`), privateKey).toString("base64url");
+  assert.equal(
+    ownerAuthed({ method: "POST", url: path, headers: { "x-signet-time": time, "x-signet-sig": spacedSig }, body: { consent: true, text: {} } }, pem),
+    false,
+  );
   async function* chunks() {
     yield Buffer.from(raw.slice(0, 8));
     yield Buffer.from(raw.slice(8));
   }
   const captured = await captureRawBody(chunks());
   assert.equal(captured, raw);
+  const canonical = canonicalJson({ text: {}, consent: true });
+  const canonicalHash = createHash("sha256").update(canonical).digest("base64url");
+  const canonicalSig = sign(null, Buffer.from(`${time}\nPOST\n${path}\n${canonicalHash}`), privateKey).toString("base64url");
+  assert.equal(
+    ownerAuthed(
+      { method: "POST", url: path, headers: { "x-signet-time": time, "x-signet-sig": canonicalSig }, body: { text: {}, consent: true } },
+      pem,
+    ),
+    true,
+  );
 });
