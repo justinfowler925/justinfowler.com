@@ -1,0 +1,107 @@
+{
+ "01": {
+  "src_file": "01.jpg",
+  "src_sha256": "c31f95be7db41675f6cbe6571d9abcfeee90849d616783b43b20b2369a553037",
+  "src_size": [
+   1539,
+   1600
+  ],
+  "web_bytes": 226078,
+  "web_file": "original/01.jpg",
+  "web_sha256": "c22ddb7f5b7e62063be5d176d39c75b31cac99496a8b9f207885c5b8356723ec",
+  "web_size": [
+   1539,
+   1600
+  ]
+ },
+ "02": {
+  "src_file": "02.jpg",
+  "src_sha256": "c833328e80d37324030982d2d41c5db1320830db09c1c1f489f8f19f5f77aad4",
+  "src_size": [
+   1600,
+   1508
+  ],
+  "web_bytes": 312635,
+  "web_file": "original/02.jpg",
+  "web_sha256": "ad766a841f70fb1d07d04ab4a21f536fefb2be2f388155e1ed5ef7f49c54c9fc",
+  "web_size": [
+   1600,
+   1508
+  ]
+ },
+ "03": {
+  "src_file": "03.jpg",
+  "src_sha256": "d05f3bcd28323076b12ec97a8d998cdccd446e96c54ef5b3f52018ee472ab318",
+  "src_size": [
+   901,
+   1600
+  ],
+  "web_bytes": 116986,
+  "web_file": "original/03.jpg",
+  "web_sha256": "a7c9df230a0e78f9e131bf958c27929e9079a7215ea93236a282b2c65f1d5d0a",
+  "web_size": [
+   901,
+   1600
+  ]
+ },
+ "04": {
+  "src_file": "04.jpg",
+  "src_sha256": "18f4093a33c5f4b1adc417be630d49cdc86d6cbf1580d52d1b23de25ed8954bd",
+  "src_size": [
+   1280,
+   721
+  ],
+  "web_bytes": 122831,
+  "web_file": "original/04.jpg",
+  "web_sha256": "154f361c321d0494203c4a3f285736964bdeaaf9c35e5ade4a4e3fdc916f8d54",
+  "web_size": [
+   1280,
+   721
+  ]
+ },
+ "05": {
+  "src_file": "05.jpg",
+  "src_sha256": "97776c7315fc1400c089ab8a86f35e7af9f3d0ce060604a72f735121c57b6f87",
+  "src_size": [
+   1200,
+   1600
+  ],
+  "web_bytes": 182482,
+  "web_file": "original/05.jpg",
+  "web_sha256": "56993a95014f03437578d47ee62f64c03ff7cd534be06f1388a265077a90f7cd",
+  "web_size": [
+   1200,
+   1600
+  ]
+ },
+ "06": {
+  "src_file": "06.jpg",
+  "src_sha256": "f9a7a5490b6940c1052624c6b71b7a5ebe7ad67d33b648632969fb5931e2377a",
+  "src_size": [
+   1290,
+   1562
+  ],
+  "web_bytes": 87577,
+  "web_file": "original/06.jpg",
+  "web_sha256": "64cf300af087524e16091b8c01d2d75f2e6f0130f63d8609fb2057443b6dbd23",
+  "web_size": [
+   1290,
+   1562
+  ]
+ },
+ "07": {
+  "src_file": "07.jpg",
+  "src_sha256": "b47530c1b9d83e2c9d63660767a8bde9134e6365bf1c42ca5b5389064d632cef",
+  "src_size": [
+   1200,
+   1600
+  ],
+  "web_bytes": 137521,
+  "web_file": "original/07.jpg",
+  "web_sha256": "c4641ede40decb19ad91dba1191cf740ac3d5233d2f76cf8462cc90046727107",
+  "web_size": [
+   1200,
+   1600
+  ]
+ }
+}

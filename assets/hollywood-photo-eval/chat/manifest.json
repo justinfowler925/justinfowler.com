@@ -1,0 +1,107 @@
+{
+ "01": {
+  "src_file": "01-yard-group.jpg",
+  "src_sha256": "57470bd4939bae21e065ce2ab64ebb8b1a37d6ee5067ccb910717904f4792bf3",
+  "src_size": [
+   1024,
+   1024
+  ],
+  "web_bytes": 278022,
+  "web_file": "chat/01.jpg",
+  "web_sha256": "f6d977ff5fa038bbc54f27e95d315c1d1eb821329840008edf38922838c8b6a8",
+  "web_size": [
+   1024,
+   1024
+  ]
+ },
+ "02": {
+  "src_file": "02-patio.jpg",
+  "src_sha256": "88246bcefe111b099028b563ac58ff5ba5ddca6b7a2fe869e13f77448c48c5d4",
+  "src_size": [
+   1024,
+   1024
+  ],
+  "web_bytes": 265937,
+  "web_file": "chat/02.jpg",
+  "web_sha256": "c04935196bb7a2efbe459dfde83ea7d4523746bdb90aaedfcbfed00d24869a43",
+  "web_size": [
+   1024,
+   1024
+  ]
+ },
+ "03": {
+  "src_file": "03-communion.jpg",
+  "src_sha256": "10d36bcbcca8578b8de37cd0ef3c20b6e66e821866637a8ee780aa93f21e3239",
+  "src_size": [
+   720,
+   1280
+  ],
+  "web_bytes": 188333,
+  "web_file": "chat/03.jpg",
+  "web_sha256": "e01b0dc86bdac8e49feb883b8fadf6e637464e17fa98adb2042c979d4d2fc4d2",
+  "web_size": [
+   720,
+   1280
+  ]
+ },
+ "04": {
+  "src_file": "04-five-women.jpg",
+  "src_sha256": "392a807ba0718a44f37a0fd12200372c01eae9665dcfd3ebd25aea957f38368a",
+  "src_size": [
+   1280,
+   720
+  ],
+  "web_bytes": 228740,
+  "web_file": "chat/04.jpg",
+  "web_sha256": "a738853c63da2571a07bf42309ae8af8dac9ef4b3b9039803e285a414c69d3a1",
+  "web_size": [
+   1280,
+   720
+  ]
+ },
+ "05": {
+  "src_file": "05-family-wall.jpg",
+  "src_sha256": "9e721648914345fc8e3011522c2b644c3ad0088700e1548b0f671a4ec56943c0",
+  "src_size": [
+   864,
+   1152
+  ],
+  "web_bytes": 205342,
+  "web_file": "chat/05.jpg",
+  "web_sha256": "08fc7ddbbdbc0270e812430581c7ba5f8b2c7dca80e953185a98be13d61ef403",
+  "web_size": [
+   864,
+   1152
+  ]
+ },
+ "06": {
+  "src_file": "06-couple.jpg",
+  "src_sha256": "5fd8370b1861ba6ca4f10d957ba8dae8962a47bbcc1ff79d87a912e62aef8727",
+  "src_size": [
+   1152,
+   864
+  ],
+  "web_bytes": 163655,
+  "web_file": "chat/06.jpg",
+  "web_sha256": "7514427a68477e1a516c0ef7e60e9bcbc0179f865577f2dc9965742f16b58a81",
+  "web_size": [
+   1152,
+   864
+  ]
+ },
+ "07": {
+  "src_file": "07-truck.jpg",
+  "src_sha256": "4333916c8797915d4ba265e22b105182418e2d2a95947ffd176eb31fc93b2749",
+  "src_size": [
+   864,
+   1152
+  ],
+  "web_bytes": 192881,
+  "web_file": "chat/07.jpg",
+  "web_sha256": "28af5ca796ba29f2f17b0289b90b6b5b191bccbbf6fd710ac3e34fc0687e992b",
+  "web_size": [
+   864,
+   1152
+  ]
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "01": {
+  "src_file": "01-yard-group.png",
+  "src_sha256": "253ccae9bb98dd95084c6737be8911d87001ba586d7cf554ef0545963a0bf5bd",
+  "src_size": [
+   3078,
+   3200
+  ],
+  "web_bytes": 616356,
+  "web_file": "seedvr2/01.jpg",
+  "web_sha256": "20d65e949789c442ef1e737f8fa4c5fe3a4cc51d9a454349541f090aef1f9206",
+  "web_size": [
+   1970,
+   2048
+  ]
+ },
+ "02": {
+  "src_file": "02-patio.png",
+  "src_sha256": "022e46a3e38e6a743d39d1a1087669fc6282403b73a1f7dc38dcae32a70e1a91",
+  "src_size": [
+   3200,
+   3016
+  ],
+  "web_bytes": 860040,
+  "web_file": "seedvr2/02.jpg",
+  "web_sha256": "d5df165d575f090e9303c8bff62a538cb40b4f226031304d101457aed89c3579",
+  "web_size": [
+   2048,
+   1930
+  ]
+ },
+ "03": {
+  "src_file": "03-communion.png",
+  "src_sha256": "1a65700f084de98255bf099ba1e08d746df13d12ac344919302536381baf5e23",
+  "src_size": [
+   1802,
+   3200
+  ],
+  "web_bytes": 296218,
+  "web_file": "seedvr2/03.jpg",
+  "web_sha256": "6eda9f87a05cbf43ed10f9bf3b0f3038c099f5a7cc196f8e4880fa0dc05da968",
+  "web_size": [
+   1153,
+   2048
+  ]
+ },
+ "04": {
+  "src_file": "04-five-women.png",
+  "src_sha256": "18da8c40733ce11493b1bd46df13deaf21e84c72db6dea36197fc611edf6bf40",
+  "src_size": [
+   2560,
+   1442
+  ],
+  "web_bytes": 415379,
+  "web_file": "seedvr2/04.jpg",
+  "web_sha256": "18e8a665bf74b4df9ed0732c6ee662dddaf3df679a534686844c37387e3bc6fa",
+  "web_size": [
+   2048,
+   1154
+  ]
+ },
+ "05": {
+  "src_file": "05-family-wall.png",
+  "src_sha256": "e11cab276a012c6c1c739917d4ec75927f6874f1a41d6ee677709697f785a043",
+  "src_size": [
+   2400,
+   3200
+  ],
+  "web_bytes": 584243,
+  "web_file": "seedvr2/05.jpg",
+  "web_sha256": "aae6d47ba720fc0458be680702e0e629f0178872a4a6a2d70bd6e0a0111330cf",
+  "web_size": [
+   1536,
+   2048
+  ]
+ },
+ "06": {
+  "src_file": "06-couple.png",
+  "src_sha256": "45ed898e3c10496b3393393323aba36d6dbb4137d8bb7b5012633de2ee1c17b0",
+  "src_size": [
+   2580,
+   1932
+  ],
+  "web_bytes": 438972,
+  "web_file": "seedvr2/06.jpg",
+  "web_sha256": "040bd4534716f8157596ff8861d793a2b0074c977c34185138dd362da4d98c5a",
+  "web_size": [
+   2048,
+   1534
+  ]
+ },
+ "07": {
+  "src_file": "07-truck.png",
+  "src_sha256": "1bdc6dab2e21f4afe6f94f1459b45fab90507cb6e77282e533e3c9e2d08807f2",
+  "src_size": [
+   2400,
+   3126
+  ],
+  "web_bytes": 353671,
+  "web_file": "seedvr2/07.jpg",
+  "web_sha256": "04656a31ba1321e55285cbdc7b3381557e6003928ccb988d2ef5a31347c8a65d",
+  "web_size": [
+   1572,
+   2048
+  ]
+ }
+}

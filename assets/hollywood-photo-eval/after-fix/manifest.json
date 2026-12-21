@@ -1,0 +1,436 @@
+{
+ "01-flux2_klein_edit": {
+  "same_web_copy_as": "before-fix/01-flux2_klein_edit.jpg",
+  "src_file": "01-flux2_klein_edit.png",
+  "src_sha256": "a73560f7cb7d69e80025f6a480aaf7d2d3cac2f5147fb6a29a2f6a6695346686",
+  "src_size": [
+   1216,
+   1280
+  ],
+  "web_bytes": 384890,
+  "web_file": "before-fix/01-flux2_klein_edit.jpg",
+  "web_sha256": "a1c36a2c4f921f4643a432698e9fc81e4fd413acc0b5c115e9c43264578517cd",
+  "web_size": [
+   1216,
+   1280
+  ]
+ },
+ "01-kontext": {
+  "src_file": "01-kontext.png",
+  "src_sha256": "f0d522f905331da72025eaf113db96d201dcc2038431887e5c237798169b5fc3",
+  "src_size": [
+   1216,
+   1280
+  ],
+  "web_bytes": 306891,
+  "web_file": "after-fix/01-kontext.jpg",
+  "web_sha256": "99e8c7d12e6d477dd353acb3da795dd465f862a4fe36210e2b0439503654f69d",
+  "web_size": [
+   1216,
+   1280
+  ]
+ },
+ "01-qwen_edit": {
+  "same_web_copy_as": "before-fix/01-qwen_edit.jpg",
+  "src_file": "01-qwen_edit.png",
+  "src_sha256": "cd954754480c174de4b642077447eb5f5526104910eb7ba81f35675ee8af8ac6",
+  "src_size": [
+   1216,
+   1280
+  ],
+  "web_bytes": 318059,
+  "web_file": "before-fix/01-qwen_edit.jpg",
+  "web_sha256": "25e85ad35bf7cb52ae453781a27717098462281b6e63b628cdf2bb232f3ab853",
+  "web_size": [
+   1216,
+   1280
+  ]
+ },
+ "01-restore_image": {
+  "src_file": "01-restore_image.png",
+  "src_sha256": "be359880a74bfacdeb4f39fad0f25bbbf1cc1482158e68e7a7e5d1f47a14500a",
+  "src_size": [
+   3078,
+   3200
+  ],
+  "web_bytes": 614278,
+  "web_file": "after-fix/01-restore_image.jpg",
+  "web_sha256": "18d41c70342637e92d9a1b259182223cb2ea0996014294f3f4ac836533d49244",
+  "web_size": [
+   1970,
+   2048
+  ]
+ },
+ "02-flux2_klein_edit": {
+  "same_web_copy_as": "before-fix/02-flux2_klein_edit.jpg",
+  "src_file": "02-flux2_klein_edit.png",
+  "src_sha256": "9e15130aa64e6f6fa495b6e364f1625aa83297545b1b36875aea6d7eb5032d1f",
+  "src_size": [
+   1280,
+   1216
+  ],
+  "web_bytes": 388001,
+  "web_file": "before-fix/02-flux2_klein_edit.jpg",
+  "web_sha256": "7b6f4a91e007b64f29bb47189076c71c6489cc6a7bc89cf99924b49572942d4b",
+  "web_size": [
+   1280,
+   1216
+  ]
+ },
+ "02-kontext": {
+  "src_file": "02-kontext.png",
+  "src_sha256": "c7cabd1e1e30a4421fc15ddb9c9b058a401a6c9f360067268c68802f8a2b7fca",
+  "src_size": [
+   1280,
+   1216
+  ],
+  "web_bytes": 274410,
+  "web_file": "after-fix/02-kontext.jpg",
+  "web_sha256": "6829432f983dcf7dbacffb08ca54dd72539bd8220bd63ac073ddf82895e4349a",
+  "web_size": [
+   1280,
+   1216
+  ]
+ },
+ "02-qwen_edit": {
+  "same_web_copy_as": "before-fix/02-qwen_edit.jpg",
+  "src_file": "02-qwen_edit.png",
+  "src_sha256": "ebf233f289cf134da428fcbf655e866cc1f45bb34d64315ae1269593e1c04958",
+  "src_size": [
+   1280,
+   1216
+  ],
+  "web_bytes": 321284,
+  "web_file": "before-fix/02-qwen_edit.jpg",
+  "web_sha256": "dd070910956826fce87d0fa8200791921435ffbf6936cc80847721c78994ebd6",
+  "web_size": [
+   1280,
+   1216
+  ]
+ },
+ "02-restore_image": {
+  "src_file": "02-restore_image.png",
+  "src_sha256": "01fd7dcc7c3dd3226ff7252e60e684b93cad629afb5f0f1527d451d579beb9e8",
+  "src_size": [
+   3200,
+   3016
+  ],
+  "web_bytes": 846473,
+  "web_file": "after-fix/02-restore_image.jpg",
+  "web_sha256": "8b2d9b8f8b8eafe4118404f83b99da530b0b29c627b01bbb1be734e97ff92fdd",
+  "web_size": [
+   2048,
+   1930
+  ]
+ },
+ "03-flux2_klein_edit": {
+  "same_web_copy_as": "before-fix/03-flux2_klein_edit.jpg",
+  "src_file": "03-flux2_klein_edit.png",
+  "src_sha256": "b205ff9325f61801a9c82261adebacef11cc418da3d31278303a31ac67b0bfb7",
+  "src_size": [
+   736,
+   1280
+  ],
+  "web_bytes": 141468,
+  "web_file": "before-fix/03-flux2_klein_edit.jpg",
+  "web_sha256": "de9ce85018db11c965e3e09ea999a7888b8f1cdb952070611943bcffd98ecef5",
+  "web_size": [
+   736,
+   1280
+  ]
+ },
+ "03-kontext": {
+  "src_file": "03-kontext.png",
+  "src_sha256": "25373095d01bd643d9e21dffd70cbba5f6e3db9b44396b5b46617ef775de1ea1",
+  "src_size": [
+   736,
+   1280
+  ],
+  "web_bytes": 148375,
+  "web_file": "after-fix/03-kontext.jpg",
+  "web_sha256": "96d2a34507f9dee273ae90fee13c5651616ae02e1447436192fcfab806474953",
+  "web_size": [
+   736,
+   1280
+  ]
+ },
+ "03-qwen_edit": {
+  "same_web_copy_as": "before-fix/03-qwen_edit.jpg",
+  "src_file": "03-qwen_edit.png",
+  "src_sha256": "14a2243a794f6214cc875f3d6a91f2f28fddcee100944e9e6a40bda08b80a5e6",
+  "src_size": [
+   736,
+   1280
+  ],
+  "web_bytes": 160312,
+  "web_file": "before-fix/03-qwen_edit.jpg",
+  "web_sha256": "60468e7cdc98f15b55315b844615e4193e37caaf9cc3b7d6b1fd54d0db6aded9",
+  "web_size": [
+   736,
+   1280
+  ]
+ },
+ "03-restore_image": {
+  "src_file": "03-restore_image.png",
+  "src_sha256": "41691a8483a0f45938b4959a49f5c377c2f5bb7713ae2c148ab4fbe125b893f6",
+  "src_size": [
+   1802,
+   3200
+  ],
+  "web_bytes": 295586,
+  "web_file": "after-fix/03-restore_image.jpg",
+  "web_sha256": "47f166f91fa32d962d4f4892ba71ff85f53931f0058673813c488c6ed5dfa4e4",
+  "web_size": [
+   1153,
+   2048
+  ]
+ },
+ "04-flux2_klein_edit": {
+  "same_web_copy_as": "before-fix/04-flux2_klein_edit.jpg",
+  "src_file": "04-flux2_klein_edit.png",
+  "src_sha256": "b4a35cd0ec909fc08cce5ad1ba896ea0ec5055904107931c53bf968853d3a9c0",
+  "src_size": [
+   1280,
+   736
+  ],
+  "web_bytes": 152575,
+  "web_file": "before-fix/04-flux2_klein_edit.jpg",
+  "web_sha256": "9d4602ec7c0c3f202ee99af9a0982c22fab15bdd06ed8a2914e0d3d80d1b39bd",
+  "web_size": [
+   1280,
+   736
+  ]
+ },
+ "04-kontext": {
+  "src_file": "04-kontext.png",
+  "src_sha256": "5d66d2d20aa93c685ebfe900f85e054d585b008ee5dfacdf31ac306857fc0208",
+  "src_size": [
+   1280,
+   736
+  ],
+  "web_bytes": 184092,
+  "web_file": "after-fix/04-kontext.jpg",
+  "web_sha256": "939c545c415b7d2c103531398f2572a5c931f5ef0d7fc07e906f5156cf1c8507",
+  "web_size": [
+   1280,
+   736
+  ]
+ },
+ "04-qwen_edit": {
+  "same_web_copy_as": "before-fix/04-qwen_edit.jpg",
+  "src_file": "04-qwen_edit.png",
+  "src_sha256": "383b0184372137481fb1789c8579c6f104e91f8ad254cf9106258a1c08fbfe53",
+  "src_size": [
+   1280,
+   736
+  ],
+  "web_bytes": 203222,
+  "web_file": "before-fix/04-qwen_edit.jpg",
+  "web_sha256": "e269370a8733c404a572c185cfd7b08c1d009f415385ffddd5b21d6cd9e59a9a",
+  "web_size": [
+   1280,
+   736
+  ]
+ },
+ "04-restore_image": {
+  "src_file": "04-restore_image.png",
+  "src_sha256": "08da6331f7ad6992cf2e101fd4c7315d86e2f942877b03712cc3148bfd452635",
+  "src_size": [
+   2560,
+   1442
+  ],
+  "web_bytes": 409982,
+  "web_file": "after-fix/04-restore_image.jpg",
+  "web_sha256": "f917e89c5099cd52f594b42f7b162813af4322b9ec2576d04de2e7534b2dd1fb",
+  "web_size": [
+   2048,
+   1154
+  ]
+ },
+ "05-flux2_klein_edit": {
+  "same_web_copy_as": "before-fix/05-flux2_klein_edit.jpg",
+  "src_file": "05-flux2_klein_edit.png",
+  "src_sha256": "3e39bd01b702fbe90fbb8f8f80d623e2459e90b8dabed9a57fd373cc76939a46",
+  "src_size": [
+   960,
+   1280
+  ],
+  "web_bytes": 157504,
+  "web_file": "before-fix/05-flux2_klein_edit.jpg",
+  "web_sha256": "317ffefcc1beebad91fd0fc4cf0164250ae697bd47a7af17e8ce9d6d0df023c7",
+  "web_size": [
+   960,
+   1280
+  ]
+ },
+ "05-kontext": {
+  "src_file": "05-kontext.png",
+  "src_sha256": "117114b8db5d1e6c532d284aa95eebc5d21fa5cd0920fd7a4c543f5cc74cee45",
+  "src_size": [
+   960,
+   1280
+  ],
+  "web_bytes": 183729,
+  "web_file": "after-fix/05-kontext.jpg",
+  "web_sha256": "40b15d2713c01f89f6dc1042be927531e724f1efc541f04ad33d8012b19d4416",
+  "web_size": [
+   960,
+   1280
+  ]
+ },
+ "05-qwen_edit": {
+  "same_web_copy_as": "before-fix/05-qwen_edit.jpg",
+  "src_file": "05-qwen_edit.png",
+  "src_sha256": "b3976a4d7b2bfdcd73f1960802d78f04a4522bfa0f87efc0c2ef5e3e99aeb86b",
+  "src_size": [
+   960,
+   1280
+  ],
+  "web_bytes": 205681,
+  "web_file": "before-fix/05-qwen_edit.jpg",
+  "web_sha256": "b7461df649c29a81fedd74b468aa7595bdbae80098fb3977abae6c3b41f3d99b",
+  "web_size": [
+   960,
+   1280
+  ]
+ },
+ "05-restore_image": {
+  "src_file": "05-restore_image.png",
+  "src_sha256": "b2cc55b701c90616297792d1485cca1edbe87da004ab64acfd8f6daf00659567",
+  "src_size": [
+   2400,
+   3200
+  ],
+  "web_bytes": 580228,
+  "web_file": "after-fix/05-restore_image.jpg",
+  "web_sha256": "831c85fa420ea77c026488b34f0d83756df679c115f8aaedf67c2e059c9c0ce3",
+  "web_size": [
+   1536,
+   2048
+  ]
+ },
+ "06-flux2_klein_edit": {
+  "same_web_copy_as": "before-fix/06-flux2_klein_edit.jpg",
+  "src_file": "06-flux2_klein_edit.png",
+  "src_sha256": "a9151f1e6b0aa6ff8c1a409efd3420f4683a5d0ffdba3681a60ef15dfc3675e3",
+  "src_size": [
+   1056,
+   1280
+  ],
+  "web_bytes": 138731,
+  "web_file": "before-fix/06-flux2_klein_edit.jpg",
+  "web_sha256": "90a02bf12238f7b5da7ed3baa6151e1030179ce846e0b2ba58b6e318d4a0d4b8",
+  "web_size": [
+   1056,
+   1280
+  ]
+ },
+ "06-kontext": {
+  "src_file": "06-kontext.png",
+  "src_sha256": "5a8f963807909f3e6b92f7d1d9fa02c645f9c9c536a5cc700f256b8062338b19",
+  "src_size": [
+   1056,
+   1280
+  ],
+  "web_bytes": 118081,
+  "web_file": "after-fix/06-kontext.jpg",
+  "web_sha256": "bbc15b83efa8140e41d7d3109f75c0963b2bb955265347f95ff9893f9db62a19",
+  "web_size": [
+   1056,
+   1280
+  ]
+ },
+ "06-qwen_edit": {
+  "same_web_copy_as": "before-fix/06-qwen_edit.jpg",
+  "src_file": "06-qwen_edit.png",
+  "src_sha256": "4d27f0a5cc13b31396893ec165c1d564fb00ded202b7682895f253157ea9938a",
+  "src_size": [
+   1056,
+   1280
+  ],
+  "web_bytes": 135972,
+  "web_file": "before-fix/06-qwen_edit.jpg",
+  "web_sha256": "17c86d6ce102fe02ed69687c0e6cb956c2342d79957439e00e95d74f0d233758",
+  "web_size": [
+   1056,
+   1280
+  ]
+ },
+ "06-restore_image": {
+  "src_file": "06-restore_image.png",
+  "src_sha256": "62d2c58bca85437965a4e7ca35613cceb62240f964ff0c2b261e471b3b2d52d9",
+  "src_size": [
+   2580,
+   3124
+  ],
+  "web_bytes": 351870,
+  "web_file": "after-fix/06-restore_image.jpg",
+  "web_sha256": "ffb5ee1d5c6f53606ecf4ad42001aaf4e36c5712e71ac033184fc533a7b9e5de",
+  "web_size": [
+   1691,
+   2048
+  ]
+ },
+ "07-flux2_klein_edit": {
+  "same_web_copy_as": "before-fix/07-flux2_klein_edit.jpg",
+  "src_file": "07-flux2_klein_edit.png",
+  "src_sha256": "378b87a81dac56dd5a1c2d8f2532bab357236207cb3f10b37e75b11125aa36c1",
+  "src_size": [
+   960,
+   1280
+  ],
+  "web_bytes": 159798,
+  "web_file": "before-fix/07-flux2_klein_edit.jpg",
+  "web_sha256": "c216cc302d32fb19117d0ef9aa16a117b146601cf9fe9828484dc0adf6e9a501",
+  "web_size": [
+   960,
+   1280
+  ]
+ },
+ "07-kontext": {
+  "src_file": "07-kontext.png",
+  "src_sha256": "0b4f7e88a59eb1d4f576c61e201795ace0a61b912a5259cf2a806236df0fea7b",
+  "src_size": [
+   960,
+   1280
+  ],
+  "web_bytes": 207349,
+  "web_file": "after-fix/07-kontext.jpg",
+  "web_sha256": "80cab4e3f9b5773de2e74ff79b5396300ed99f22cadbcb904c22f5eb18be8d58",
+  "web_size": [
+   960,
+   1280
+  ]
+ },
+ "07-qwen_edit": {
+  "same_web_copy_as": "before-fix/07-qwen_edit.jpg",
+  "src_file": "07-qwen_edit.png",
+  "src_sha256": "b142f36d9704396c5406c52a896bea1c10c936034f8be3dac7c96b9857b8cb7a",
+  "src_size": [
+   960,
+   1280
+  ],
+  "web_bytes": 195154,
+  "web_file": "before-fix/07-qwen_edit.jpg",
+  "web_sha256": "a4ab78cb962e663541a6be652c8dcb6f0579b80a4e91802d7089d344dd4e118f",
+  "web_size": [
+   960,
+   1280
+  ]
+ },
+ "07-restore_image": {
+  "src_file": "07-restore_image.png",
+  "src_sha256": "045e777ff11b6d8aef8c3f071bad8dbf5d4a96802599cadd9ccf94b446c86cb9",
+  "src_size": [
+   2400,
+   3200
+  ],
+  "web_bytes": 353633,
+  "web_file": "after-fix/07-restore_image.jpg",
+  "web_sha256": "7519a40c353b3e89788d178cfdd2a20ebbf25e25ed1507ab45abfb1a7c01307e",
+  "web_size": [
+   1536,
+   2048
+  ]
+ }
+}
